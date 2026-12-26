@@ -1,9 +1,111 @@
-<h1>{{ question.question_text }}</h1>
 
-<ul>
-{% for choice in question.choice_set.all %}
-    <li>{{ choice.choice_text }} -- {{ choice.votes }} vote{{ choice.votes|pluralize }}</li>
-{% endfor %}
-</ul>
+{% load static %}
 
-<a href="{% url 'polls:detail' question.id %}">Vote again?</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PollSpace | Results</title>
+
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="navbar">
+        <a href="{% url 'polls:index' %}" class="brand">
+            <span class="brand-icon">P</span>
+            <span class="brand-name">POLLSPACE</span>
+        </a>
+
+        <a href="{% url 'polls:index' %}" class="back-link">
+            ← All Polls
+        </a>
+    </header>
+
+
+    <main>
+
+        <section class="hero detail-hero">
+
+            <span class="eyebrow">POLL RESULTS</span>
+
+            <h1>
+                The results
+                <span>are in.</span>
+            </h1>
+
+            <p class="hero-description">
+                Here's how the community voted on this question.
+            </p>
+
+        </section>
+
+
+        <section class="results-section">
+
+            <div class="form-heading">
+
+                <span class="section-label">VOTING SUMMARY</span>
+
+                <h2>{{ question.question_text }}</h2>
+
+            </div>
+
+
+            <div class="results-list">
+
+                {% for choice in question.choice_set.all %}
+
+                    <div class="result-card">
+
+                        <div class="result-info">
+
+                            <span class="result-choice">
+                                {{ choice.choice_text }}
+                            </span>
+
+                            <span class="vote-count">
+                                {{ choice.votes }}
+                                {% if choice.votes == 1 %}
+                                    vote
+                                {% else %}
+                                    votes
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <a href="{% url 'polls:detail' question.id %}"
+               class="secondary-button">
+                Vote Again
+                <span>→</span>
+            </a>
+
+            <a href="{% url 'polls:index' %}"
+               class="text-link">
+                Explore more polls
+            </a>
+
+        </section>
+
+    </main>
+
+
+    
+
+</div>
+
+</body>
+</html>

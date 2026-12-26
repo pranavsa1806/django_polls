@@ -1,12 +1,113 @@
-<form action="{% url 'polls:vote' question.id %}" method="post">
-{% csrf_token %}
-<fieldset>
-    <legend><h1>{{ question.question_text }}</h1></legend>
-    {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
-    {% for choice in question.choice_set.all %}
-        <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
-        <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label><br>
-    {% endfor %}
-</fieldset>
-<input type="submit" value="Vote">
-</form>
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PollSpace | Vote</title>
+
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="navbar">
+        <a href="{% url 'polls:index' %}" class="brand">
+            <span class="brand-icon">P</span>
+            <span class="brand-name">POLLSPACE</span>
+        </a>
+
+        <a href="{% url 'polls:index' %}" class="back-link">
+            ← All Polls
+        </a>
+    </header>
+
+    <main>
+
+        <section class="hero detail-hero">
+
+            <span class="eyebrow">CAST YOUR VOTE</span>
+
+            <h1>
+                Make your
+                <span>choice count.</span>
+            </h1>
+
+            <p class="hero-description">
+                Select your preferred option below and submit your vote.
+                Every opinion matters.
+            </p>
+
+        </section>
+
+
+        <section class="form-section">
+
+            <div class="form-heading">
+                <span class="section-label">CURRENT POLL</span>
+
+                <h2>{{ question.question_text }}</h2>
+            </div>
+
+
+            {% if error_message %}
+                <div class="error-message">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+
+            <form action="{% url 'polls:vote' question.id %}"
+                  method="post">
+
+                {% csrf_token %}
+
+                <div class="choice-list">
+
+                    {% for choice in question.choice_set.all %}
+
+                        <label class="choice-option">
+
+                            <input
+                                type="radio"
+                                name="choice"
+                                id="choice{{ forloop.counter }}"
+                                value="{{ choice.id }}"
+                            >
+
+                            <span class="custom-radio"></span>
+
+                            <span class="choice-text">
+                                {{ choice.choice_text }}
+                            </span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+                    Submit Vote
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+   
+
+</div>
+
+</body>
+</html>

@@ -1,13 +1,130 @@
-{% if latest_question_list %}
-    <ul>
-    {% for question in latest_question_list %}
-        <li>
-            <a href="{% url 'polls:detail' question.id %}">
-                {{ question.question_text }}
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PollSpace | Explore Polls</title>
+
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Navigation -->
+        <header class="navbar">
+            <a href="{% url 'polls:index' %}" class="brand">
+                <span class="brand-icon">P</span>
+                <span class="brand-name">POLLSPACE</span>
             </a>
-        </li>
-    {% endfor %}
-    </ul>
-{% else %}
-    <p>No polls are available.</p>
-{% endif %}
+
+            <div class="nav-label">
+                THE POLLING EXPERIENCE
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main>
+
+            <section class="hero">
+
+                <span class="eyebrow">
+                    YOUR VOICE MATTERS
+                </span>
+
+                <h1>
+                    Questions that spark
+                    <span>conversations.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore interesting polls, share your opinions
+                    and discover what others think.
+                </p>
+
+                <div class="hero-divider"></div>
+
+            </section>
+
+
+            <!-- Poll Section -->
+            <section class="poll-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">DISCOVER</span>
+                        <h2>Latest Polls</h2>
+                    </div>
+
+                    <span class="poll-count">
+                        RECENT QUESTIONS
+                    </span>
+                </div>
+
+
+                {% if latest_question_list %}
+
+                    <div class="poll-grid">
+
+                        {% for question in latest_question_list %}
+
+                            <a href="{% url 'polls:detail' question.id %}"
+                               class="poll-card">
+
+                                <div class="card-top">
+                                    <span class="poll-tag">
+                                        POLL
+                                    </span>
+
+                                    <span class="card-arrow">
+                                        ↗
+                                    </span>
+                                </div>
+
+                                <h3>
+                                    {{ question.question_text }}
+                                </h3>
+
+                                <div class="card-footer">
+                                    <span>Explore question</span>
+                                    <span class="arrow-line">→</span>
+                                </div>
+
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <div class="empty-icon">○</div>
+
+                        <h3>No polls available</h3>
+
+                        <p>
+                            There are currently no published questions.
+                            Please check back later.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+
+       
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,702 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #292929 0%, transparent 48%),
+        #101010;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 55px;
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #bdbdbd);
+    color: #111;
+    font-size: 21px;
+    font-weight: 800;
+    border-radius: 11px;
+    box-shadow: 0 3px 15px rgba(255, 255, 255, 0.15);
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.nav-label {
+    color: #898989;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    padding: 100px 0 65px;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #b5b5b5;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -2px;
+    max-width: 760px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #999999;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #888888
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+    color: #a5a5a5;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-top: 22px;
+}
+
+.hero-divider {
+    width: 65px;
+    height: 3px;
+    margin-top: 40px;
+    background: linear-gradient(90deg, #ffffff, #555555);
+    border-radius: 5px;
+}
+
+
+/* =================================
+   POLL SECTION
+================================= */
+
+.poll-section {
+    padding-bottom: 90px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: #888888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    font-weight: 650;
+    margin-top: 9px;
+}
+
+.poll-count {
+    color: #999999;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding-bottom: 5px;
+}
+
+
+/* =================================
+   POLL CARDS
+================================= */
+
+.poll-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.poll-card {
+    position: relative;
+    min-height: 210px;
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        145deg,
+        rgba(53, 53, 53, 0.95),
+        rgba(27, 27, 27, 0.98) 55%,
+        rgba(19, 19, 19, 1)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.10),
+        0 12px 35px rgba(0, 0, 0, 0.25);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.poll-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+}
+
+.poll-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.15),
+        0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.poll-tag {
+    color: #bcbcbc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 7px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+}
+
+.card-arrow {
+    color: #aaaaaa;
+    font-size: 23px;
+    transition: transform 0.3s ease;
+}
+
+.poll-card:hover .card-arrow {
+    transform: translate(3px, -3px);
+    color: white;
+}
+
+.poll-card h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #eeeeee;
+    margin: 24px 0;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #999999;
+    font-size: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    padding-top: 17px;
+}
+
+.arrow-line {
+    color: #ffffff;
+    font-size: 19px;
+    transition: transform 0.3s ease;
+}
+
+.poll-card:hover .arrow-line {
+    transform: translateX(5px);
+}
+
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.empty-state {
+    padding: 65px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #252525, #171717);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+}
+
+.empty-icon {
+    font-size: 35px;
+    color: #888888;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #999999;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+
+    color: #777777;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .page-wrapper {
+        padding: 0 25px;
+    }
+
+    .hero {
+        padding: 75px 0 50px;
+    }
+
+    .poll-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .nav-label {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-wrapper {
+        padding: 0 18px;
+    }
+
+    .navbar {
+        height: 75px;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer {
+        font-size: 8px;
+    }
+}
+
+/* =================================
+   SHARED PAGE ELEMENTS
+================================= */
+
+.back-link {
+    color: #aaaaaa;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+.detail-hero {
+    padding-bottom: 45px;
+}
+
+
+/* =================================
+   FORM AND DETAIL PAGE
+================================= */
+
+.form-section,
+.results-section {
+    max-width: 800px;
+    padding: 35px;
+    margin-bottom: 90px;
+
+    background: linear-gradient(
+        145deg,
+        #292929,
+        #191919 65%,
+        #151515
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.09),
+        0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #eeeeee;
+    margin-top: 12px;
+}
+
+
+/* =================================
+   VOTING OPTIONS
+================================= */
+
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.choice-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    background: linear-gradient(
+        110deg,
+        #303030,
+        #222222
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.choice-option:hover {
+    background: #383838;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.choice-option:has(input:checked) {
+    background: linear-gradient(
+        110deg,
+        #414141,
+        #282828
+    );
+
+    border-color: #eeeeee;
+}
+
+.choice-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.custom-radio {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    border: 2px solid #888888;
+    border-radius: 50%;
+
+    position: relative;
+}
+
+.choice-option input:checked + .custom-radio {
+    border-color: #ffffff;
+}
+
+.choice-option input:checked + .custom-radio::after {
+    content: "";
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    top: 3px;
+    left: 3px;
+}
+
+.choice-text {
+    color: #eeeeee;
+    font-size: 15px;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    padding: 15px 24px;
+
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    width: 100%;
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #c7c7c7
+    );
+
+    color: #111111;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        0 5px 20px rgba(255, 255, 255, 0.08);
+}
+
+.primary-button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.12);
+}
+
+.primary-button span,
+.secondary-button span {
+    font-size: 18px;
+}
+
+.secondary-button {
+    background: #eeeeee;
+    color: #111111;
+    border: 1px solid #ffffff;
+}
+
+.secondary-button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.text-link {
+    display: block;
+    margin-top: 22px;
+    color: #aaaaaa;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: #ffffff;
+}
+
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.error-message {
+    padding: 15px 18px;
+    margin-bottom: 22px;
+
+    color: #ffb8b8;
+    background: rgba(160, 35, 35, 0.15);
+
+    border: 1px solid rgba(255, 100, 100, 0.3);
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+
+/* =================================
+   RESULTS PAGE
+================================= */
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.result-card {
+    padding: 21px;
+
+    background: linear-gradient(
+        110deg,
+        #303030,
+        #202020
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.result-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.result-choice {
+    color: #eeeeee;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vote-count {
+    color: #aaaaaa;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* =================================
+   RESPONSIVE FORM AND RESULTS
+================================= */
+
+@media (max-width: 600px) {
+
+    .form-section,
+    .results-section {
+        padding: 23px 18px;
+    }
+
+    .form-heading h2 {
+        font-size: 20px;
+    }
+
+    .choice-option {
+        padding: 16px;
+    }
+
+    .result-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
